@@ -1,0 +1,22 @@
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+.DS_Store
+packages/
+*.nupkg
+*.snupkg
+TestResults/
+TestResult.xml
+coverage*.xml
+artifacts/
+
+# Native AOT size comparison output
+samples/AotSize/out/
+
+# W3C XML Conformance Test Suite, downloaded by the test project
+test/MicroXml.Tests/W3C/*.zip

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../../src/MicroXml/MicroXml.csproj" />
+  </ItemGroup>
+  <!-- document type declarations are rejected; Trim="true" lets the AOT compiler remove the code that reads them -->
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="MicroXml.SupportDtd" Value="false" Trim="true" />
+  </ItemGroup>
+</Project>

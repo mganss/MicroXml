@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>A minimal XML library for .NET optimized for Native AOT and small binary size.</Description>
+    <Copyright>Copyright 2026 Michael Ganss</Copyright>
+    <AssemblyTitle>MicroXml</AssemblyTitle>
+    <CI_Build_Version Condition="'$(CI_BUILD_VERSION)' == ''">1.0.0</CI_Build_Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <InformationalVersion>$(CI_Build_Version)</InformationalVersion>
+    <FileVersion>$(CI_Build_Version).0</FileVersion>
+    <PackageVersion>$(CI_Build_Version)</PackageVersion>
+    <Authors>Michael Ganss</Authors>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>MicroXml</AssemblyName>
+    <AssemblyOriginatorKeyFile>MicroXml.snk</AssemblyOriginatorKeyFile>
+    <SignAssembly>true</SignAssembly>
+    <PackageId>MicroXml</PackageId>
+    <PackageTags>xml;parser;reader;writer;linq;xdocument;aot;nativeaot;trimming</PackageTags>
+    <PackageProjectUrl>https://github.com/mganss/MicroXml</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
+    <RepositoryUrl>git://github.com/mganss/MicroXml</RepositoryUrl>
+    <RootNamespace>MicroXml</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>nullable</WarningsAsErrors>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(CI)' == 'True'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="MicroXml.Tests" Key="00240000048000009400000006020000002400005253413100040000010001003d4b89257d14d827c8047d17f9b632b3253db43ace0ebbad8c0272ae3bfbc8be39bba001d3d3efbd4ce0a5c690845f98920cd5c669dcfc6ce74e75298657a4e6efd0f12e84d4fb31c00b48595ac8f28a57b79c1b7b8ca7eca6014f6d74d66d58c84cdf2d2ec7f83c81137a9f2196457fd4565178fe649b11417ec9dbd96afdbc" />
+  </ItemGroup>
+</Project>

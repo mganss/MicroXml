@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- signed because the library makes its internals visible to this assembly -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>../../src/MicroXml/MicroXml.snk</AssemblyOriginatorKeyFile>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+    <SonarQubeExclude>true</SonarQubeExclude>
+    <CoverletOutputFormat>opencover</CoverletOutputFormat>
+    <CoverletOutput>../../coverage.xml</CoverletOutput>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="coverlet.msbuild" Version="10.1.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MicroXml\MicroXml.csproj" />
+  </ItemGroup>
+
+  <!-- The W3C XML Conformance Test Suite is downloaded instead of being part of the repository, because the license of some of its tests
+       does not allow redistributing them (see W3C/README.md). -->
+  <PropertyGroup>
+    <W3CTestSuite>xmlts20130923.zip</W3CTestSuite>
+    <W3CTestSuiteHash>f9510b3532926e1b4c2e54855b021e4b8a66ec98a5337dcf4ff07e8a41968deb</W3CTestSuiteHash>
+  </PropertyGroup>
+  <Target Name="DownloadW3CTestSuite" BeforeTargets="AssignTargetPaths">
+    <DownloadFile Condition="!Exists('W3C/$(W3CTestSuite)')" SourceUrl="https://www.w3.org/XML/Test/$(W3CTestSuite)" DestinationFolder="W3C" Retries="3" />
+    <VerifyFileHash File="W3C/$(W3CTestSuite)" Hash="$(W3CTestSuiteHash)" Algorithm="SHA256" />
+    <ItemGroup>
+      <None Remove="W3C/$(W3CTestSuite)" />
+      <None Include="W3C/$(W3CTestSuite)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+    </ItemGroup>
+  </Target>
+</Project>

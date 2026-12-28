@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MicroXml/MicroXml.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/MicroXml.Tests/MicroXml.Tests.csproj" />
+  </Folder>
+</Solution>

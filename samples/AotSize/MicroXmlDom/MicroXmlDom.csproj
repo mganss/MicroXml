@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../../src/MicroXml/MicroXml.csproj" />
+  </ItemGroup>
+</Project>
