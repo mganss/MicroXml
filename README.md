@@ -2,7 +2,7 @@ MicroXml
 ========
 
 [![NuGet version](https://badge.fury.io/nu/MicroXml.svg)](https://badge.fury.io/nu/MicroXml)
-[![Build status](https://github.com/mganss/MicroXml/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/mganss/MicroXml/actions/workflows/build.yml)
+[![Build status](https://github.com/mganss/MicroXml/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/mganss/MicroXml/actions/workflows/build.yml)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=mganss_MicroXml&metric=coverage)](https://sonarcloud.io/dashboard?id=mganss_MicroXml)
 [![Sonarcloud Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=mganss_MicroXml&metric=alert_status)](https://sonarcloud.io/dashboard?id=mganss_MicroXml)
 
