@@ -25,7 +25,8 @@ apps=(Baseline MicroXmlDom MicroXmlDomNoDtd MicroXmlReader XDocument SystemXmlRe
 declare -A sizes
 
 publish() {
-    dotnet publish "$dir/$1" -c Release -r "$rid" -o "$out/$1" -nologo -v q -p:BuildProjectReferences=false > "$out/$1.log" 2>&1
+    local app="$1"
+    dotnet publish "$dir/$app" -c Release -r "$rid" -o "$out/$app" -nologo -v q -p:BuildProjectReferences=false > "$out/$app.log" 2>&1
 }
 
 # build the library once, then publish the apps in parallel (a few at a time, because the AOT compiler needs a lot of memory)

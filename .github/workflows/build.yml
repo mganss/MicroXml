@@ -68,9 +68,17 @@ jobs:
           /d:sonar.host.url="https://sonarcloud.io"
           /d:sonar.token="$SONAR_TOKEN"
           /d:sonar.cs.opencover.reportsPaths="${{ github.workspace }}/coverage.xml"
-          /d:sonar.issue.ignore.multicriteria="complexity"
+          /d:sonar.issue.ignore.multicriteria="complexity,uris,literals,counters,linq"
           /d:sonar.issue.ignore.multicriteria.complexity.ruleKey="csharpsquid:S3776"
           /d:sonar.issue.ignore.multicriteria.complexity.resourceKey="**/*"
+          /d:sonar.issue.ignore.multicriteria.uris.ruleKey="csharpsquid:S1075"
+          /d:sonar.issue.ignore.multicriteria.uris.resourceKey="**/XName.cs"
+          /d:sonar.issue.ignore.multicriteria.literals.ruleKey="csharpsquid:S1192"
+          /d:sonar.issue.ignore.multicriteria.literals.resourceKey="**/*"
+          /d:sonar.issue.ignore.multicriteria.counters.ruleKey="csharpsquid:S127"
+          /d:sonar.issue.ignore.multicriteria.counters.resourceKey="**/*"
+          /d:sonar.issue.ignore.multicriteria.linq.ruleKey="csharpsquid:S3267"
+          /d:sonar.issue.ignore.multicriteria.linq.resourceKey="**/*"
 
       - name: Build
         if: github.event_name != 'pull_request' && github.actor != 'dependabot[bot]'

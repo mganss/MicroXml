@@ -100,7 +100,7 @@ public class XDocument : XContainer
         }
     }
 
-    bool IsBeforeRoot(XNode? before)
+    static bool IsBeforeRoot(XNode? before)
     {
         for (var node = before; node != null; node = node.next)
         {

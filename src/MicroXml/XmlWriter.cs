@@ -458,7 +458,15 @@ public sealed class XmlWriter
     void WriteAttribute(XName name, string value)
     {
         var uri = name.NamespaceName;
-        var prefix = uri.Length == 0 ? "" : uri == XNamespace.XmlnsUri ? "xmlns" : FindPrefix(uri, allowDefault: false);
+        string? prefix;
+
+        if (uri.Length == 0)
+            prefix = "";
+        else if (uri == XNamespace.XmlnsUri)
+            prefix = "xmlns";
+        else
+            prefix = FindPrefix(uri, allowDefault: false);
+
         var declarePrefix = prefix == null;
 
         if (prefix == null)

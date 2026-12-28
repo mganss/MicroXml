@@ -1279,8 +1279,13 @@ public sealed partial class XmlReader
 
         for (; c != ';'; c = Next())
         {
-            // 16 or more if it is not a digit
-            var digit = char.IsAsciiDigit(c) ? c - '0' : char.IsAsciiHexDigit(c) ? (c | 0x20) - 'a' + 10 : 16;
+            var digit = 16; // not a digit in any base
+
+            if (char.IsAsciiDigit(c))
+                digit = c - '0';
+            else if (char.IsAsciiHexDigit(c))
+                digit = (c | 0x20) - 'a' + 10;
+
             code = code * numberBase + digit;
 
             if (digit >= numberBase || code > 0x10FFFF)

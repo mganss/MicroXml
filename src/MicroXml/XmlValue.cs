@@ -160,7 +160,7 @@ internal static class XmlValue
         var ticks = ParseDateTime(s, "DateTime", out var offset);
 
         if (offset == null)
-            return new DateTime(ticks);
+            return new DateTime(ticks, DateTimeKind.Unspecified);
 
         var utc = new DateTime(ToUtc(s, "DateTime", ticks, offset.Value), DateTimeKind.Utc);
 
@@ -178,7 +178,7 @@ internal static class XmlValue
         var ticks = ParseDateTime(s, "DateTimeOffset", out var offset);
 
         if (UseLocalTime && offset == null)
-            return new DateTimeOffset(new DateTime(ticks));
+            return new DateTimeOffset(new DateTime(ticks, DateTimeKind.Unspecified));
 
         ToUtc(s, "DateTimeOffset", ticks, offset ?? 0);
 
@@ -213,7 +213,7 @@ internal static class XmlValue
             throw Invalid(text, type);
         }
 
-        var ticks = new DateTime(year, month, day).Ticks;
+        var ticks = new DateTime(year, month, day, 0, 0, 0, DateTimeKind.Unspecified).Ticks;
 
         if (TrySkip(ref s, 'T') || TrySkip(ref s, ' '))
         {
